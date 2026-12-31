@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bnvynasf6oewe"]
+
+[ext_resource type="Script" uid="uid://bauyyxk5ao6h6" path="res://Scripts/water_pool.gd" id="1_mf2j8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmpqu"]
+size = Vector2(180, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgjmq"]
+size = Vector2(180, 31)
+
+[node name="WaterPool" type="StaticBody2D" unique_id=1704806299]
+script = ExtResource("1_mf2j8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269462452]
+position = Vector2(0, 24.5)
+shape = SubResource("RectangleShape2D_jmpqu")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1064888530]
+offset_left = -90.0
+offset_top = -15.0
+offset_right = 90.0
+offset_bottom = 116.0
+metadata/_edit_use_anchors_ = true
+
+[node name="FreezeZone" type="Area2D" parent="." unique_id=1474719304]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FreezeZone" unique_id=39541059]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_sgjmq")

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://duk3psmdr70d2"]
+
+[ext_resource type="Script" uid="uid://14nx7nnx7ns1" path="res://Scripts/player.gd" id="1_kelma"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6udf"]
+radius = 28.0
+height = 68.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_f6udf"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sblpm"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="Curve" id="Curve_jmpqu"]
+
+[node name="player" type="CharacterBody2D" unique_id=149255795 groups=["player"]]
+script = ExtResource("1_kelma")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=552248144]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_f6udf")
+
+[node name="FormSprite" type="Sprite2D" parent="." unique_id=2133720080]
+texture_filter = 1
+texture = SubResource("CanvasTexture_f6udf")
+
+[node name="ShiftBurst" type="GPUParticles2D" parent="." unique_id=267355544]
+emitting = false
+lifetime = 0.3
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_sblpm")
+
+[node name="Trail" type="Line2D" parent="." unique_id=208836681]
+top_level = true
+width = 14.0
+width_curve = SubResource("Curve_jmpqu")
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=507927709]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

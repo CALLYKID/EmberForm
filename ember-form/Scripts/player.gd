@@ -30,7 +30,8 @@ var jump_buffer: float = 0.0
 var air_action_used: bool = false
 var shift_tween: Tween
 var trail_points: Array[Vector2] = []
-var dash_loc
+var dash_lock_timer: float = 0.0
+var ghost_timer: float = 0.0
 @onready var form_sprite: Sprite2D = $FormSprite
 @onready var shift_burst: GPUParticles2D = $ShiftBurst
 @onready var trail: Line2D = $Trail
@@ -61,15 +62,23 @@ func _physics_process(delta: float) -> void:
 		coyote_timer = maxf(0.0, coyote_timer - delta)
 		velocity.y = minf(velocity.y + gravity * delta, 980.0)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
-	
+	dash_lock_timer = maxf(0.0, dash_lock_timer - delta)
 	var dir := Input.get_axis("move_left", "move_right")
 	if dir != 0.0:
 		facing = signf(dir)
+		form_sprite.flip_h = facing < 0.0
+		
+	if dash_lock_timer <= 0.0:
+		var stats: Dictionary = form_stats[current_form]
+		var rate: float = stats["accel"] if dir != 0.0 else stats["friction"]
+		velocity.x = move_toward(velocity.x, dir * stats["speed"], rate * delta)
+	else:
+		ghost_timer -= delta
+		if ghost_timer <= 0.0:
+			ghost_timer = 0.03
+			spawn_afterimage()
 	
 	
-	var stats: Dictionary = form_stats[current_form]
-	var rate : float = stats["accel"] if dir != 0.0 else stats["friction"]
-	velocity.x = move_toward(velocity.x, dir * stats["speed"], rate * delta)
 	
 	if jump_buffer > 0.0 and coyote_timer > 0.0:
 		velocity.y = jump_velocity
@@ -92,29 +101,67 @@ func trigger_form_action() -> void:
 		return
 	air_action_used = true
 	shift_burst.restart()
+	spawn_ring_wave(form_tints[current_form])
 	
 	match current_form:
 		Form.FIRE:
-			velocity.y = -640.0
-			punch_camera(8.0)
-			pulse_sprite(Vector2(0.7, 1.45))
+			dash_lock_timer = 0.16
+			velocity.y = -760.0
+			punch_camera(11.0)
+			pulse_sprite(Vector2(0.62, 1.55))
+			spawn_afterimage()
 		Form.WATER:
-			velocity.y = 860.0
-			velocity.x *= 0.3
-			punch_camera(9.0)
-			pulse_sprite(Vector2(0.65, 1.5))
+			dash_lock_timer = 0.12
+			velocity.y = 1050.0
+			velocity.x *= 0.2
+			punch_camera(12.0)
+			pulse_sprite(Vector2(0.58, 1.6))
+			spawn_afterimage()
 		Form.ICE:
-			velocity.x = 0.0
-			punch_camera(7.0)
-			pulse_sprite(Vector2(1.4, 0.7))
-		Form.SPARK:
-			velocity.x = facing * 880.0
-			velocity.y = -60.0
+			dash_lock_timer = 0.12
+			velocity = Vector2.ZERO
 			punch_camera(10.0)
-			pulse_sprite(Vector2(1.55, 0.6))
+			pulse_sprite(Vector2(1.65, 0.55))
+			spawn_ring_wave(Color(1.4, 2.0, 2.2, 1.0), 130.0)
+		Form.SPARK:
+			dash_lock_timer = 0.18
+			velocity.x = facing * 1150.0
+			velocity.y = 0.0
+			punch_camera(13.0)
+			pulse_sprite(Vector2(1.75, 0.5))
+			spawn_afterimage()
 
-
-
+func spawn_afterimage():
+	var ghost := Sprite2D.new()
+	ghost.texture = form_sprite.texture
+	ghost.flip_h = form_sprite.flip_h
+	ghost.scale = form_sprite.scale
+	ghost.rotation = form_sprite.rotation
+	ghost.global_position = form_sprite.global_position
+	var tint: Color = form_tints[current_form]
+	ghost.modulate = Color(tint.r, tint.g, tint.b, 0.65)
+	get_parent().add_child(ghost)
+	var tween := create_tween()
+	tween.tween_property(ghost, "modulate:a", 0.0, 0.24)
+	tween.tween_callback(ghost.queue_free)
+	
+func spawn_ring_wave(color: Color, max_radius: float = 85.0) -> void:
+	var ring := Line2D.new()
+	ring.width = 5.0
+	ring.default_color = color
+	ring.closed = true
+	ring.global_position = global_position
+	var points: PackedVector2Array = []
+	for i in range(24):
+		var angle := (TAU / 24.0) * i
+		points.append(Vector2(cos(angle), sin(angle)) * 14.0)
+	ring.points = points
+	get_parent().add_child(ring)
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(ring, "scale", Vector2.ONE * (max_radius / 14.0), 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(ring, "modulate:a", 0.0, 0.26)
+	tween.chain().tween_callback(ring.queue_free)
 
 func apply_form(new_form: Form, animate: bool = true) -> void:
 	if new_form == current_form and animate:
@@ -151,7 +198,11 @@ func update_trail() -> void:
 		trail_points.pop_back()
 	trail.points = PackedVector2Array(trail_points)
 
+func get_current_form() -> Form:
+	return current_form
 
+func is_action_active() -> bool:
+	return dash_lock_timer > 0.0
 
 
 

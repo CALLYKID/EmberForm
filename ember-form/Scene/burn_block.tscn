@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://u6eccq002p7i"]
+
+[ext_resource type="Script" uid="uid://chb80dtdo3ee" path="res://Scripts/burn_block.gd" id="1_gv2vk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmpqu"]
+size = Vector2(48, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqf4a"]
+size = Vector2(56, 128)
+
+[node name="BurnBlock" type="StaticBody2D" unique_id=1251018424]
+script = ExtResource("1_gv2vk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863054552]
+shape = SubResource("RectangleShape2D_jmpqu")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1255701116]
+modulate = Color(1.313211, 0.2896756, 0.1090518, 1)
+offset_left = -24.0
+offset_top = -60.0
+offset_right = 24.0
+offset_bottom = 60.0
+color = Color(1.332, 1.332, 1.332, 1)
+
+[node name="BurnZone" type="Area2D" parent="." unique_id=1325148660]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BurnZone" unique_id=398696907]
+shape = SubResource("RectangleShape2D_aqf4a")

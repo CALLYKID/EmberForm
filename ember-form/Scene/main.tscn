@@ -1,26 +1,17 @@
 [gd_scene format=3 uid="uid://cq38ycngp21bw"]
 
-[ext_resource type="Script" uid="uid://14nx7nnx7ns1" path="res://Scripts/player.gd" id="1_f6udf"]
+[ext_resource type="PackedScene" uid="uid://duk3psmdr70d2" path="res://Scene/player.tscn" id="1_f6udf"]
+[ext_resource type="PackedScene" uid="uid://bnvynasf6oewe" path="res://Scene/water_pool.tscn" id="2_sblpm"]
+[ext_resource type="PackedScene" uid="uid://u6eccq002p7i" path="res://Scene/burn_block.tscn" id="3_r34rm"]
+[ext_resource type="PackedScene" uid="uid://cb3mt2w46hmpt" path="res://Scene/water_current.tscn" id="4_2wwxx"]
 
 [sub_resource type="Environment" id="Environment_jmpqu"]
 background_mode = 3
 glow_enabled = true
 glow_bloom = 1.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6udf"]
-radius = 28.0
-height = 68.0
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_f6udf"]
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sblpm"]
-particle_flag_disable_z = true
-gravity = Vector3(0, 98, 0)
-
-[sub_resource type="Curve" id="Curve_jmpqu"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqf4a"]
-size = Vector2(1584, 133)
+size = Vector2(690, 133)
 
 [node name="Node2D" type="Node2D" unique_id=1982470305]
 
@@ -35,41 +26,86 @@ color = Color(0.050980393, 0.0627451, 0.09019608, 1)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=96337146]
 environment = SubResource("Environment_jmpqu")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1238653685]
-script = ExtResource("1_f6udf")
+[node name="player" parent="." unique_id=149255795 instance=ExtResource("1_f6udf")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=970577039]
-position = Vector2(0, 3)
-shape = SubResource("CapsuleShape2D_f6udf")
+[node name="Floors" type="Node" parent="." unique_id=2116145625]
 
-[node name="FormSprite" type="Sprite2D" parent="Player" unique_id=632232449]
-texture_filter = 1
-texture = SubResource("CanvasTexture_f6udf")
+[node name="Floor" type="StaticBody2D" parent="Floors" unique_id=1441737017]
+position = Vector2(875, -32)
 
-[node name="ShiftBurst" type="GPUParticles2D" parent="Player" unique_id=220078094]
-emitting = false
-lifetime = 0.3
-one_shot = true
-process_material = SubResource("ParticleProcessMaterial_sblpm")
-
-[node name="Trail" type="Line2D" parent="Player" unique_id=1649883288]
-top_level = true
-width = 14.0
-width_curve = SubResource("Curve_jmpqu")
-
-[node name="GameCamera" type="Camera2D" parent="Player" unique_id=2074478881]
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
-
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1441737017]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=19868021]
-position = Vector2(231, 411)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floors/Floor" unique_id=19868021]
+position = Vector2(-221, 411)
 shape = SubResource("RectangleShape2D_aqf4a")
 
-[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=408315272]
+[node name="ColorRect" type="ColorRect" parent="Floors/Floor" unique_id=408315272]
 offset_left = -573.0
 offset_top = 344.0
-offset_right = 1030.0
+offset_right = 130.0
 offset_bottom = 475.0
 color = Color(0.11764706, 0.14117648, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Floor2" type="StaticBody2D" parent="Floors" unique_id=1271684377]
+position = Vector2(-8, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floors/Floor2" unique_id=422823624]
+position = Vector2(-221, 411)
+shape = SubResource("RectangleShape2D_aqf4a")
+
+[node name="ColorRect" type="ColorRect" parent="Floors/Floor2" unique_id=545151390]
+offset_left = -573.0
+offset_top = 344.0
+offset_right = 130.0
+offset_bottom = 475.0
+color = Color(0.11764706, 0.14117648, 0.2, 1)
+
+[node name="Floor3" type="StaticBody2D" parent="Floors" unique_id=1176713414]
+position = Vector2(417, 43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floors/Floor3" unique_id=204702740]
+position = Vector2(-221, 411)
+shape = SubResource("RectangleShape2D_aqf4a")
+
+[node name="ColorRect" type="ColorRect" parent="Floors/Floor3" unique_id=471458460]
+offset_left = -573.0
+offset_top = 344.0
+offset_right = 130.0
+offset_bottom = 475.0
+color = Color(0.11764706, 0.14117648, 0.2, 1)
+
+[node name="Floor4" type="StaticBody2D" parent="Floors" unique_id=616600649]
+position = Vector2(1701, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floors/Floor4" unique_id=39149230]
+position = Vector2(-221, 411)
+shape = SubResource("RectangleShape2D_aqf4a")
+
+[node name="ColorRect" type="ColorRect" parent="Floors/Floor4" unique_id=1265411008]
+offset_left = -576.0
+offset_top = 344.0
+offset_right = 127.0
+offset_bottom = 475.0
+color = Color(0.11764706, 0.14117648, 0.2, 1)
+
+[node name="Floor5" type="StaticBody2D" parent="Floors" unique_id=1103769726]
+position = Vector2(1384, 51)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floors/Floor5" unique_id=894356177]
+position = Vector2(-221, 411)
+shape = SubResource("RectangleShape2D_aqf4a")
+
+[node name="ColorRect" type="ColorRect" parent="Floors/Floor5" unique_id=143592680]
+offset_left = -576.0
+offset_top = 344.0
+offset_right = 127.0
+offset_bottom = 475.0
+color = Color(0.11764706, 0.14117648, 0.2, 1)
+
+[node name="WaterPool" parent="." unique_id=1704806299 instance=ExtResource("2_sblpm")]
+position = Vector2(212, 327)
+
+[node name="BurnBlock" parent="." unique_id=1251018424 instance=ExtResource("3_r34rm")]
+position = Vector2(463, 252)
+
+[node name="WaterCurrent" parent="." unique_id=1612920490 instance=ExtResource("4_2wwxx")]
+position = Vector2(1065, 337)

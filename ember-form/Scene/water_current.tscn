@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cb3mt2w46hmpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmpqu"]
+size = Vector2(120, 80)
+
+[node name="WaterCurrent" type="Area2D" unique_id=1612920490]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1216817261]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_jmpqu")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1156688937]
+offset_left = -60.0
+offset_top = -24.0
+offset_right = 60.0
+offset_bottom = 56.0
+color = Color(0.13333334, 0.72156864, 1, 1)
