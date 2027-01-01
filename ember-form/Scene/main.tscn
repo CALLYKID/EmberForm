@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bnvynasf6oewe" path="res://Scene/water_pool.tscn" id="2_sblpm"]
 [ext_resource type="PackedScene" uid="uid://u6eccq002p7i" path="res://Scene/burn_block.tscn" id="3_r34rm"]
 [ext_resource type="PackedScene" uid="uid://cb3mt2w46hmpt" path="res://Scene/water_current.tscn" id="4_2wwxx"]
+[ext_resource type="PackedScene" uid="uid://ckcokse8xvmgh" path="res://Scene/Spark.tscn" id="5_3amdw"]
 
 [sub_resource type="Environment" id="Environment_jmpqu"]
 background_mode = 3
@@ -108,4 +109,7 @@ position = Vector2(212, 327)
 position = Vector2(463, 252)
 
 [node name="WaterCurrent" parent="." unique_id=1612920490 instance=ExtResource("4_2wwxx")]
-position = Vector2(1065, 337)
+position = Vector2(1065, 341)
+
+[node name="SparkNode" parent="." unique_id=1137485030 instance=ExtResource("5_3amdw")]
+position = Vector2(1420, 281)

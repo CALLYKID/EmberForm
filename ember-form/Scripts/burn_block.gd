@@ -15,6 +15,7 @@ func _ready() -> void:
 	burn_zone.body_entered.connect(_on_body_entered)
 	visual.position = Vector2(-24.0, -60.0)
 	visual.size = Vector2(48.0, 120.0)
+	ElementVisuals.apply_to(visual, ElementVisuals.Element.FIRE)
 	set_burned(false)
 func _physics_process(delta: float) -> void:
 	if is_burned:

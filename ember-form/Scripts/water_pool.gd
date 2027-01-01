@@ -13,6 +13,7 @@ var thaw_timer:float = 0.0
 
 func _ready() -> void:
 	set_frozen(false)
+	ElementVisuals.apply_to(visual, ElementVisuals.Element.ICE)
 	freeze_zone.body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
